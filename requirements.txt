@@ -1,0 +1,10 @@
+# Lingkungan referensi: Google Colab, Python 3.13.16 (tercatat di results/env_audit.json)
+
+torch==2.14.1          
+torchvision==0.29.1    
+onnxruntime==1.32.0
+onnx==1.23.2
+onnxscript             
+numpy==2.4.6
+pandas==2.2.3
+matplotlib==3.10.0
