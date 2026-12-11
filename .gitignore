@@ -1,0 +1,24 @@
+# Dataset dan artefak besar 
+data/
+ckpt/
+onnx/
+*.pt
+*.pth
+*.onnx
+*.zip
+*.tgz
+*.tar
+*.tar.gz
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
