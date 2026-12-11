@@ -1,0 +1,54 @@
+torch 2.14.1+cu130
+Traceback (most recent call last):
+  File "/tmp/ipykernel_354/2158977675.py", line 21, in <cell line: 0>
+    export_qat(prepared, path)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_354/282799750.py", line 36, in export_qat
+    export_onnx(ref, path)
+    ~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/ipykernel_354/1567440672.py", line 101, in export_onnx
+    torch.onnx.export(model, dummy, path, dynamo=False, **kw)   # exporter TorchScript
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/onnx/__init__.py", line 337, in export
+    export(
+    ~~~~~~^
+        model,
+        ^^^^^^
+    ...<15 lines>...
+        autograd_inlining=autograd_inlining,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py", line 550, in export
+    _export(
+    ~~~~~~~^
+        model,
+        ^^^^^^
+    ...<14 lines>...
+        autograd_inlining=autograd_inlining,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py", line 1513, in _export
+    graph, params_dict, torch_out = _model_to_graph(
+                                    ~~~~~~~~~~~~~~~^
+        model,
+        ^^^^^^
+    ...<8 lines>...
+        dynamic_axes=dynamic_axes,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py", line 1111, in _model_to_graph
+    graph, params, torch_out, module = _create_jit_graph(model, args)
+                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py", line 995, in _create_jit_graph
+    graph, torch_out = _trace_and_get_graph_from_model(model, args)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py", line 894, in _trace_and_get_graph_from_model
+    orig_state_dict_keys = torch.jit._unique_state_dict(model).keys()
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/jit/_trace.py", line 83, in _unique_state_dict
+    filtered_dict[k] = v.detach()
+                       ^^^^^^^^
+AttributeError: 'torch.qscheme' object has no attribute 'detach'

@@ -1,0 +1,11 @@
+model,variant,top1,size_MB,delta_vs_fp32
+resnet18,fp32_onnx,96.917,44.717,0.0
+mobilenet_v2,fp32_onnx,96.51,8.92,0.0
+resnet18,ptq_per_tensor_c100,96.841,11.236,-0.076
+resnet18,ptq_per_tensor_c500,96.841,11.236,-0.076
+resnet18,ptq_per_channel_c100,96.637,11.299,-0.28
+resnet18,ptq_per_channel_c500,96.255,11.299,-0.662
+mobilenet_v2,ptq_per_tensor_c100,95.618,2.389,-0.892
+mobilenet_v2,ptq_per_tensor_c500,95.745,2.389,-0.764
+mobilenet_v2,ptq_per_channel_c100,94.981,2.612,-1.529
+mobilenet_v2,ptq_per_channel_c500,94.293,2.612,-2.217

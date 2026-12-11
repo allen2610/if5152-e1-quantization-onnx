@@ -1,0 +1,92 @@
+[
+  {
+    "model": "mobilenet_v2",
+    "gran": "per_tensor",
+    "reduce_range": false,
+    "calib_method": "MinMax",
+    "top1": 95.61783439490446,
+    "delta_vs_fp32": -0.8917197452229289
+  },
+  {
+    "model": "mobilenet_v2",
+    "gran": "per_tensor",
+    "reduce_range": false,
+    "calib_method": "Percentile",
+    "error": "(name_to_arr)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/onnxruntime/quantization/calibrate.py\", line 931, in collect_absolute_value\n    data_arr_np = np.asarray(data_arr)\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (7,) + inhomogeneous part.\n"
+  },
+  {
+    "model": "mobilenet_v2",
+    "gran": "per_tensor",
+    "reduce_range": true,
+    "calib_method": "MinMax",
+    "top1": 95.26114649681529,
+    "delta_vs_fp32": -1.248407643312106
+  },
+  {
+    "model": "mobilenet_v2",
+    "gran": "per_tensor",
+    "reduce_range": true,
+    "calib_method": "Percentile",
+    "error": "(name_to_arr)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/onnxruntime/quantization/calibrate.py\", line 931, in collect_absolute_value\n    data_arr_np = np.asarray(data_arr)\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (7,) + inhomogeneous part.\n"
+  },
+  {
+    "model": "mobilenet_v2",
+    "gran": "per_channel",
+    "reduce_range": false,
+    "calib_method": "MinMax",
+    "top1": 94.98089171974522,
+    "delta_vs_fp32": -1.528662420382176
+  },
+  {
+    "model": "mobilenet_v2",
+    "gran": "per_channel",
+    "reduce_range": false,
+    "calib_method": "Percentile",
+    "error": "(name_to_arr)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/onnxruntime/quantization/calibrate.py\", line 931, in collect_absolute_value\n    data_arr_np = np.asarray(data_arr)\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (7,) + inhomogeneous part.\n"
+  },
+  {
+    "model": "mobilenet_v2",
+    "gran": "per_channel",
+    "reduce_range": true,
+    "calib_method": "MinMax",
+    "top1": 96.10191082802548,
+    "delta_vs_fp32": -0.40764331210191074
+  },
+  {
+    "model": "mobilenet_v2",
+    "gran": "per_channel",
+    "reduce_range": true,
+    "calib_method": "Percentile",
+    "error": "(name_to_arr)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/onnxruntime/quantization/calibrate.py\", line 931, in collect_absolute_value\n    data_arr_np = np.asarray(data_arr)\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (7,) + inhomogeneous part.\n"
+  },
+  {
+    "model": "resnet18",
+    "gran": "per_channel",
+    "reduce_range": false,
+    "calib_method": "MinMax",
+    "top1": 96.63694267515923,
+    "delta_vs_fp32": -0.28025477707006985
+  },
+  {
+    "model": "resnet18",
+    "gran": "per_channel",
+    "reduce_range": false,
+    "calib_method": "Percentile",
+    "error": "(name_to_arr)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/onnxruntime/quantization/calibrate.py\", line 931, in collect_absolute_value\n    data_arr_np = np.asarray(data_arr)\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (7,) + inhomogeneous part.\n"
+  },
+  {
+    "model": "resnet18",
+    "gran": "per_channel",
+    "reduce_range": true,
+    "calib_method": "MinMax",
+    "top1": 96.89171974522293,
+    "delta_vs_fp32": -0.025477707006373862
+  },
+  {
+    "model": "resnet18",
+    "gran": "per_channel",
+    "reduce_range": true,
+    "calib_method": "Percentile",
+    "error": "(name_to_arr)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/onnxruntime/quantization/calibrate.py\", line 931, in collect_absolute_value\n    data_arr_np = np.asarray(data_arr)\nValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (7,) + inhomogeneous part.\n"
+  }
+]

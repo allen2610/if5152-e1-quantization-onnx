@@ -1,0 +1,195 @@
+{
+  "qat_v2": [
+    {
+      "model": "resnet18",
+      "variant": "qat_per_tensor",
+      "export_fix": "strip_state",
+      "fp32_top1": 96.9171974522293,
+      "sim_int8_top1": 97.07006369426752,
+      "log": [
+        {
+          "epoch": 1,
+          "train_loss": 0.07905849485262616,
+          "val_top1": 97.09554140127389,
+          "elapsed_s": 37.00413942337036
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.05500703440239168,
+          "val_top1": 96.9171974522293,
+          "elapsed_s": 73.39611530303955
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.06753896283980919,
+          "val_top1": 97.01910828025478,
+          "elapsed_s": 110.98291230201721
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.09987078160557845,
+          "val_top1": 97.04458598726114,
+          "elapsed_s": 144.26548027992249
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.14030925893824395,
+          "val_top1": 97.07006369426752,
+          "elapsed_s": 176.41450309753418
+        }
+      ],
+      "ort_top1": 97.01910828025478,
+      "size_MB": 44.752185,
+      "ops": {
+        "Identity": 150,
+        "QuantizeLinear": 54,
+        "Cast": 54,
+        "DequantizeLinear": 54,
+        "Conv": 20,
+        "Relu": 17,
+        "MaxPool": 1,
+        "Add": 8,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "error": null
+    },
+    {
+      "model": "resnet18",
+      "variant": "qat_per_channel",
+      "export_fix": "strip_state",
+      "fp32_top1": 96.9171974522293,
+      "sim_int8_top1": 97.01910828025478,
+      "log": [
+        {
+          "epoch": 1,
+          "train_loss": 0.07905849485262616,
+          "val_top1": 97.09554140127389,
+          "elapsed_s": 34.84902286529541
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.054685989063080045,
+          "val_top1": 96.99363057324841,
+          "elapsed_s": 71.17858934402466
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.06607233044015218,
+          "val_top1": 97.07006369426752,
+          "elapsed_s": 108.75390434265137
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.09878948897327462,
+          "val_top1": 97.01910828025478,
+          "elapsed_s": 141.47110986709595
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.1396497291551061,
+          "val_top1": 97.01910828025478,
+          "elapsed_s": 173.0050892829895
+        }
+      ],
+      "error": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_396/2131241659.py\", line 19, in <cell line: 0>\n    export_qat_fixed(prepared, path)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_396/2131241659.py\", line 4, in export_qat_fixed\n    strip_nontensor_state(r); export_onnx(r, path)\n                              ~~~~~~~~~~~^^^^^^^^^\n  File \"/tmp/ipykernel_396/3530846217.py\", line 101, in export_onnx\n    torch.onnx.export(model, dummy, path, dynamo=False, **kw)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/__init__.py\", line 337, in export\n    export(\n    ~~~~~~^\n        model,\n        ^^^^^^\n    ...<15 lines>...\n        autograd_inlining=autograd_inlining,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 550, in export\n    _export(\n    ~~~~~~~^\n        model,\n        ^^^^^^\n    ...<14 lines>...\n        autograd_inlining=autograd_inlining,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 1513, in _export\n    graph, params_dict, torch_out = _model_to_graph(\n                                    ~~~~~~~~~~~~~~~^\n        model,\n        ^^^^^^\n    ...<8 lines>...\n        dynamic_axes=dynamic_axes,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 1115, in _model_to_graph\n    graph = _optimize_graph(\n        graph,\n    ...<6 lines>...\n        module=module,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 687, in _optimize_graph\n    graph = _C._jit_pass_onnx(graph, operator_export_type)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 1795, in _run_symbolic_function\n    raise errors.UnsupportedOperatorError(\n    ...<5 lines>...\n    )\ntorch.onnx.errors.UnsupportedOperatorError: Exporting the operator 'aten::quantize_per_channel' to ONNX opset version 13 is not supported\n"
+    },
+    {
+      "model": "mobilenet_v2",
+      "variant": "qat_per_tensor",
+      "export_fix": "strip_state",
+      "fp32_top1": 96.50955414012739,
+      "sim_int8_top1": 96.22929936305732,
+      "log": [
+        {
+          "epoch": 1,
+          "train_loss": 0.10015755412105011,
+          "val_top1": 96.3312101910828,
+          "elapsed_s": 51.8442063331604
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.08555605119630082,
+          "val_top1": 96.02547770700637,
+          "elapsed_s": 109.65485262870789
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.09625468250006845,
+          "val_top1": 95.6687898089172,
+          "elapsed_s": 167.4199514389038
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.12651706640034505,
+          "val_top1": 95.97452229299363,
+          "elapsed_s": 211.5787272453308
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.15322528891775705,
+          "val_top1": 96.22929936305732,
+          "elapsed_s": 254.97587990760803
+        }
+      ],
+      "ort_top1": 96.02547770700637,
+      "size_MB": 9.012709,
+      "ops": {
+        "Identity": 449,
+        "QuantizeLinear": 155,
+        "Cast": 155,
+        "DequantizeLinear": 155,
+        "Conv": 52,
+        "Constant": 70,
+        "Clip": 35,
+        "Add": 10,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "error": null
+    },
+    {
+      "model": "mobilenet_v2",
+      "variant": "qat_per_channel",
+      "export_fix": "strip_state",
+      "fp32_top1": 96.50955414012739,
+      "sim_int8_top1": 96.10191082802548,
+      "log": [
+        {
+          "epoch": 1,
+          "train_loss": 0.10015755412105011,
+          "val_top1": 96.3312101910828,
+          "elapsed_s": 51.5858588218689
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.08399328844596261,
+          "val_top1": 96.0,
+          "elapsed_s": 110.34853839874268
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.09338606353083702,
+          "val_top1": 96.3312101910828,
+          "elapsed_s": 169.10394430160522
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.12279440283979455,
+          "val_top1": 96.2547770700637,
+          "elapsed_s": 214.54483366012573
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.1470638892728172,
+          "val_top1": 96.10191082802548,
+          "elapsed_s": 258.92299795150757
+        }
+      ],
+      "error": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_396/2131241659.py\", line 19, in <cell line: 0>\n    export_qat_fixed(prepared, path)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/ipykernel_396/2131241659.py\", line 4, in export_qat_fixed\n    strip_nontensor_state(r); export_onnx(r, path)\n                              ~~~~~~~~~~~^^^^^^^^^\n  File \"/tmp/ipykernel_396/3530846217.py\", line 101, in export_onnx\n    torch.onnx.export(model, dummy, path, dynamo=False, **kw)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/__init__.py\", line 337, in export\n    export(\n    ~~~~~~^\n        model,\n        ^^^^^^\n    ...<15 lines>...\n        autograd_inlining=autograd_inlining,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 550, in export\n    _export(\n    ~~~~~~~^\n        model,\n        ^^^^^^\n    ...<14 lines>...\n        autograd_inlining=autograd_inlining,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 1513, in _export\n    graph, params_dict, torch_out = _model_to_graph(\n                                    ~~~~~~~~~~~~~~~^\n        model,\n        ^^^^^^\n    ...<8 lines>...\n        dynamic_axes=dynamic_axes,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 1115, in _model_to_graph\n    graph = _optimize_graph(\n        graph,\n    ...<6 lines>...\n        module=module,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 687, in _optimize_graph\n    graph = _C._jit_pass_onnx(graph, operator_export_type)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 1795, in _run_symbolic_function\n    raise errors.UnsupportedOperatorError(\n    ...<5 lines>...\n    )\ntorch.onnx.errors.UnsupportedOperatorError: Exporting the operator 'aten::quantize_per_channel' to ONNX opset version 13 is not supported\n"
+    }
+  ],
+  "torch": "2.14.1+cu130"
+}

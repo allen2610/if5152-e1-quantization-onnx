@@ -1,0 +1,212 @@
+{
+  "fp32_onnx": [
+    {
+      "model": "resnet18",
+      "variant": "fp32_onnx",
+      "top1": 96.9171974522293,
+      "torch_top1": 96.9171974522293,
+      "max_abs_logit_diff": 1.239776611328125e-05,
+      "size_MB": 44.717076,
+      "ops": {
+        "Conv": 20,
+        "Relu": 17,
+        "MaxPool": 1,
+        "Add": 8,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      }
+    },
+    {
+      "model": "mobilenet_v2",
+      "variant": "fp32_onnx",
+      "top1": 96.50955414012739,
+      "torch_top1": 96.50955414012739,
+      "max_abs_logit_diff": 9.5367431640625e-06,
+      "size_MB": 8.919506,
+      "ops": {
+        "Conv": 52,
+        "Constant": 70,
+        "Clip": 35,
+        "Add": 10,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      }
+    }
+  ],
+  "ptq": [
+    {
+      "model": "resnet18",
+      "variant": "ptq_per_tensor_c100",
+      "granularity": "per_tensor",
+      "calib_n": 100,
+      "top1": 96.8407643312102,
+      "delta_vs_fp32": -0.07643312101910738,
+      "size_MB": 11.23599,
+      "ops": {
+        "DequantizeLinear": 75,
+        "QuantizeLinear": 33,
+        "Conv": 20,
+        "MaxPool": 1,
+        "Add": 8,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "quant_time_s": 88.95848846435547,
+      "error": null
+    },
+    {
+      "model": "resnet18",
+      "variant": "ptq_per_tensor_c500",
+      "granularity": "per_tensor",
+      "calib_n": 500,
+      "top1": 96.8407643312102,
+      "delta_vs_fp32": -0.07643312101910738,
+      "size_MB": 11.235991,
+      "ops": {
+        "DequantizeLinear": 75,
+        "QuantizeLinear": 33,
+        "Conv": 20,
+        "MaxPool": 1,
+        "Add": 8,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "quant_time_s": 107.43805932998657,
+      "error": null
+    },
+    {
+      "model": "resnet18",
+      "variant": "ptq_per_channel_c100",
+      "granularity": "per_channel",
+      "calib_n": 100,
+      "top1": 96.63694267515923,
+      "delta_vs_fp32": -0.28025477707006985,
+      "size_MB": 11.299193,
+      "ops": {
+        "DequantizeLinear": 75,
+        "QuantizeLinear": 33,
+        "Conv": 20,
+        "MaxPool": 1,
+        "Add": 8,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "quant_time_s": 84.34972763061523,
+      "error": null
+    },
+    {
+      "model": "resnet18",
+      "variant": "ptq_per_channel_c500",
+      "granularity": "per_channel",
+      "calib_n": 500,
+      "top1": 96.2547770700637,
+      "delta_vs_fp32": -0.6624203821656067,
+      "size_MB": 11.299194,
+      "ops": {
+        "DequantizeLinear": 75,
+        "QuantizeLinear": 33,
+        "Conv": 20,
+        "MaxPool": 1,
+        "Add": 8,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "quant_time_s": 106.50647187232971,
+      "error": null
+    },
+    {
+      "model": "mobilenet_v2",
+      "variant": "ptq_per_tensor_c100",
+      "granularity": "per_tensor",
+      "calib_n": 100,
+      "top1": 95.61783439490446,
+      "delta_vs_fp32": -0.8917197452229289,
+      "size_MB": 2.388511,
+      "ops": {
+        "DequantizeLinear": 172,
+        "QuantizeLinear": 66,
+        "Conv": 52,
+        "Add": 10,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "quant_time_s": 33.54496097564697,
+      "error": null
+    },
+    {
+      "model": "mobilenet_v2",
+      "variant": "ptq_per_tensor_c500",
+      "granularity": "per_tensor",
+      "calib_n": 500,
+      "top1": 95.7452229299363,
+      "delta_vs_fp32": -0.764331210191088,
+      "size_MB": 2.388513,
+      "ops": {
+        "DequantizeLinear": 172,
+        "QuantizeLinear": 66,
+        "Conv": 52,
+        "Add": 10,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "quant_time_s": 46.226423263549805,
+      "error": null
+    },
+    {
+      "model": "mobilenet_v2",
+      "variant": "ptq_per_channel_c100",
+      "granularity": "per_channel",
+      "calib_n": 100,
+      "top1": 94.98089171974522,
+      "delta_vs_fp32": -1.528662420382176,
+      "size_MB": 2.612048,
+      "ops": {
+        "DequantizeLinear": 172,
+        "QuantizeLinear": 66,
+        "Conv": 52,
+        "Add": 10,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "quant_time_s": 36.67379093170166,
+      "error": null
+    },
+    {
+      "model": "mobilenet_v2",
+      "variant": "ptq_per_channel_c500",
+      "granularity": "per_channel",
+      "calib_n": 500,
+      "top1": 94.29299363057325,
+      "delta_vs_fp32": -2.2165605095541423,
+      "size_MB": 2.61205,
+      "ops": {
+        "DequantizeLinear": 172,
+        "QuantizeLinear": 66,
+        "Conv": 52,
+        "Add": 10,
+        "GlobalAveragePool": 1,
+        "Flatten": 1,
+        "Gemm": 1
+      },
+      "quant_time_s": 47.16855216026306,
+      "error": null
+    }
+  ],
+  "config": {
+    "calib_method": "CalibrationMethod.MinMax",
+    "act": "QUInt8",
+    "w": "QInt8",
+    "reduce_range": false,
+    "ort": "1.32.0",
+    "torch": "2.14.1+cpu"
+  }
+}

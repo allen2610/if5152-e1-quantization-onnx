@@ -1,0 +1,5 @@
+model,variant,fp32_top1,sim_int8_top1,delta_vs_fp32,onnx_ok,ort_top1,size_MB
+resnet18,qat_per_tensor,96.917,97.07,0.153,False,,
+resnet18,qat_per_channel,96.917,97.019,0.102,False,,
+mobilenet_v2,qat_per_tensor,96.51,96.229,-0.28,False,,
+mobilenet_v2,qat_per_channel,96.51,96.102,-0.408,False,,

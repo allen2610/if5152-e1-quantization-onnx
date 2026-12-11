@@ -1,0 +1,38 @@
+{
+  "torch": "2.14.1+cu130",
+  "n_nontensor_state_entries": 42,
+  "examples": [
+    [
+      "conv1.0.weight_qscheme",
+      "qscheme"
+    ],
+    [
+      "conv1.0.weight_dtype",
+      "dtype"
+    ],
+    [
+      "layer1.0.conv1.0.weight_qscheme",
+      "qscheme"
+    ],
+    [
+      "layer1.0.conv1.0.weight_dtype",
+      "dtype"
+    ],
+    [
+      "layer1.0.conv2.weight_qscheme",
+      "qscheme"
+    ],
+    [
+      "layer1.0.conv2.weight_dtype",
+      "dtype"
+    ]
+  ],
+  "sim_acc_1epoch_model": 96.56050955414013,
+  "asis": "GAGAL",
+  "asis_traceback_tail": "rad_inlining=autograd_inlining,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 550, in export\n    _export(\n    ~~~~~~~^\n        model,\n        ^^^^^^\n    ...<14 lines>...\n        autograd_inlining=autograd_inlining,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 1513, in _export\n    graph, params_dict, torch_out = _model_to_graph(\n                                    ~~~~~~~~~~~~~~~^\n        model,\n        ^^^^^^\n    ...<8 lines>...\n        dynamic_axes=dynamic_axes,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 1111, in _model_to_graph\n    graph, params, torch_out, module = _create_jit_graph(model, args)\n                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 995, in _create_jit_graph\n    graph, torch_out = _trace_and_get_graph_from_model(model, args)\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py\", line 894, in _trace_and_get_graph_from_model\n    orig_state_dict_keys = torch.jit._unique_state_dict(model).keys()\n                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/jit/_trace.py\", line 83, in _unique_state_dict\n    filtered_dict[k] = v.detach()\n                       ^^^^^^^^\nAttributeError: 'torch.qscheme' object has no attribute 'detach'\n",
+  "strip_state": "OK",
+  "dynamo": "GAGAL",
+  "dynamo_traceback_tail": "ompat(\n           ~~~~~~~~~~~~~~~~~~~~~^\n        model,\n        ^^^^^^\n    ...<18 lines>...\n        artifacts_dir=artifacts_dir,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/exporter/_compat.py\", line 161, in export_compat\n    onnx_program = _core.export(\n        model,\n    ...<13 lines>...\n        opset_version=opset_version,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/exporter/_flags.py\", line 27, in wrapper\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/onnx/_internal/exporter/_core.py\", line 1596, in export\n    raise _errors.ConversionError(\n    ...<3 lines>...\n    ) from e\ntorch.onnx._internal.exporter._errors.ConversionError: Failed to convert the exported program to an ONNX model. \u001b[96mThis is step 3/3\u001b[0m of exporting the model to ONNX. Next steps:\n- If there is a missing ONNX function, implement it and register it to the registry.\n- If there is an internal error during ONNX conversion, debug the error and submit a PR to PyTorch.\n- Create an error report with `torch.onnx.export(..., report=True)`, and save the ExportedProgram as a pt2 file. Create an issue in the PyTorch GitHub repository against the \u001b[96m*onnx*\u001b[0m component. Attach the error report and the pt2 model.\n\n## Exception summary\n\n<class 'KeyError'>: torch.quint8\n\u2b06\ufe0f\n<class 'torch.onnx._internal.exporter._errors.ConversionError'>: Error when translating node %quantize_per_tensor : [num_users=1] = call_function[target=torch.ops.aten.quantize_per_tensor.tensor_qparams](args = (%x, %b_conv1_input_scale_0, %b_conv1_input_zero_point_0, torch.quint8), kwargs = {}). See the stack trace for more information.\n\n(Refer to the full stack trace above for more information.)\n",
+  "export_fix_used": "strip_state",
+  "ort_acc_of_exported": 96.63694267515923
+}

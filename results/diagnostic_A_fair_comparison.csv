@@ -1,0 +1,21 @@
+model,method,top1,delta_vs_fp32
+resnet18,FP32 (notebook 01),96.917,0.0
+resnet18,FP32 + 5 epoch kontrol,97.121,0.204
+resnet18,PTQ-sim per_tensor (PyTorch),96.968,0.051
+resnet18,PTQ-sim per_channel (PyTorch),96.841,-0.076
+resnet18,QAT-sim per_tensor (notebook 03),97.07,0.153
+resnet18,QAT-sim per_channel (notebook 03),97.019,0.102
+resnet18,PTQ-ORT per_tensor calib=100 (notebook 02),96.841,-0.076
+resnet18,PTQ-ORT per_tensor calib=500 (notebook 02),96.841,-0.076
+resnet18,PTQ-ORT per_channel calib=100 (notebook 02),96.637,-0.28
+resnet18,PTQ-ORT per_channel calib=500 (notebook 02),96.255,-0.662
+mobilenet_v2,FP32 (notebook 01),96.51,0.0
+mobilenet_v2,FP32 + 5 epoch kontrol,96.433,-0.076
+mobilenet_v2,PTQ-sim per_tensor (PyTorch),95.72,-0.79
+mobilenet_v2,PTQ-sim per_channel (PyTorch),96.102,-0.408
+mobilenet_v2,QAT-sim per_tensor (notebook 03),96.229,-0.28
+mobilenet_v2,QAT-sim per_channel (notebook 03),96.102,-0.408
+mobilenet_v2,PTQ-ORT per_tensor calib=100 (notebook 02),95.618,-0.892
+mobilenet_v2,PTQ-ORT per_tensor calib=500 (notebook 02),95.745,-0.764
+mobilenet_v2,PTQ-ORT per_channel calib=100 (notebook 02),94.981,-1.529
+mobilenet_v2,PTQ-ORT per_channel calib=500 (notebook 02),94.293,-2.217

@@ -1,0 +1,11 @@
+,Conv,QLinearConv,ConvInteger,QuantizeLinear,DequantizeLinear,MatMul,QLinearMatMul,Gemm
+mobilenet_v2_fp32.onnx,52,0,0,0,0,0,0,1
+mobilenet_v2_ptq_per_channel_c100.onnx,52,0,0,66,172,0,0,1
+mobilenet_v2_ptq_per_channel_c500.onnx,52,0,0,66,172,0,0,1
+mobilenet_v2_ptq_per_tensor_c100.onnx,52,0,0,66,172,0,0,1
+mobilenet_v2_ptq_per_tensor_c500.onnx,52,0,0,66,172,0,0,1
+resnet18_fp32.onnx,20,0,0,0,0,0,0,1
+resnet18_ptq_per_channel_c100.onnx,20,0,0,33,75,0,0,1
+resnet18_ptq_per_channel_c500.onnx,20,0,0,33,75,0,0,1
+resnet18_ptq_per_tensor_c100.onnx,20,0,0,33,75,0,0,1
+resnet18_ptq_per_tensor_c500.onnx,20,0,0,33,75,0,0,1

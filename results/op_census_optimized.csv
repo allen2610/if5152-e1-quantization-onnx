@@ -1,0 +1,13 @@
+,FusedConv,Conv,Gemm,QuantizeLinear,QLinearConv,QGemm
+mobilenet_v2_fp32.onnx,35.0,17.0,1.0,0.0,0.0,0.0
+mobilenet_v2_ptq_per_channel_c100.onnx,0.0,0.0,0.0,1.0,52.0,1.0
+mobilenet_v2_ptq_per_channel_c500.onnx,0.0,0.0,0.0,1.0,52.0,1.0
+mobilenet_v2_ptq_per_tensor_c100.onnx,0.0,0.0,0.0,1.0,52.0,1.0
+mobilenet_v2_ptq_per_tensor_c500.onnx,0.0,0.0,0.0,1.0,52.0,1.0
+mobilenet_v2_qat_per_tensor.onnx,0.0,0.0,0.0,37.0,52.0,1.0
+resnet18_fp32.onnx,9.0,11.0,1.0,0.0,0.0,0.0
+resnet18_ptq_per_channel_c100.onnx,0.0,0.0,0.0,1.0,20.0,1.0
+resnet18_ptq_per_channel_c500.onnx,0.0,0.0,0.0,1.0,20.0,1.0
+resnet18_ptq_per_tensor_c100.onnx,0.0,0.0,0.0,1.0,20.0,1.0
+resnet18_ptq_per_tensor_c500.onnx,0.0,0.0,0.0,1.0,20.0,1.0
+resnet18_qat_per_tensor.onnx,0.0,0.0,0.0,1.0,20.0,1.0

@@ -1,0 +1,121 @@
+{
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "cuda_available": true,
+    "cuda_runtime_torch": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_vram_gb": 15.6,
+    "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "int8_cpu_flags": {
+      "avx2": true,
+      "avx512f": true,
+      "avx512_vnni": false,
+      "avx_vnni": false,
+      "amx_int8": false
+    },
+    "ram_gb": 13.6,
+    "disk_free_gb": 120.8
+  },
+  "config": {
+    "seeds": [
+      42
+    ],
+    "epochs": 5,
+    "batch": 128,
+    "img": 160,
+    "lr": 0.01,
+    "wd": 0.0001,
+    "pretrained": true,
+    "data_source": "torchvision.datasets.Imagenette"
+  },
+  "runs": [
+    {
+      "model": "resnet18",
+      "seed": 42,
+      "val_top1": 96.9171974522293,
+      "params_M": 11.181642,
+      "ckpt_size_MB": 44.807435,
+      "train_time_s": 130.80963683128357,
+      "peak_vram_MB": 1113.091072,
+      "ckpt": "/content/drive/MyDrive/Semester 7/IF5152 Visi Komputer/Project Assignment/E1/ckpt/resnet18_seed42_fp32.pt",
+      "log": [
+        {
+          "epoch": 1,
+          "train_loss": 0.4438519494174278,
+          "val_top1": 94.77707006369427,
+          "elapsed_s": 27.181334733963013
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.2260796162363601,
+          "val_top1": 96.20382165605096,
+          "elapsed_s": 53.2918004989624
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.20560872381272383,
+          "val_top1": 96.5859872611465,
+          "elapsed_s": 79.26438164710999
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.17603675510785352,
+          "val_top1": 96.9171974522293,
+          "elapsed_s": 104.28960847854614
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.1650952530437953,
+          "val_top1": 96.9171974522293,
+          "elapsed_s": 130.68287467956543
+        }
+      ]
+    },
+    {
+      "model": "mobilenet_v2",
+      "seed": 42,
+      "val_top1": 96.50955414012739,
+      "params_M": 2.236682,
+      "ckpt_size_MB": 9.196875,
+      "train_time_s": 133.60342574119568,
+      "peak_vram_MB": 2659.6992,
+      "ckpt": "/content/drive/MyDrive/Semester 7/IF5152 Visi Komputer/Project Assignment/E1/ckpt/mobilenet_v2_seed42_fp32.pt",
+      "log": [
+        {
+          "epoch": 1,
+          "train_loss": 0.45388031842773907,
+          "val_top1": 92.43312101910828,
+          "elapsed_s": 31.797096014022827
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.2540577950134669,
+          "val_top1": 95.03184713375796,
+          "elapsed_s": 57.31469798088074
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2222124130962646,
+          "val_top1": 96.63694267515923,
+          "elapsed_s": 82.76895666122437
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1960962912297412,
+          "val_top1": 96.30573248407643,
+          "elapsed_s": 108.89291763305664
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.16743616137194306,
+          "val_top1": 96.50955414012739,
+          "elapsed_s": 133.52481842041016
+        }
+      ]
+    }
+  ]
+}

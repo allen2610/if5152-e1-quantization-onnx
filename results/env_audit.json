@@ -1,0 +1,21 @@
+{
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "cuda_available": true,
+  "cuda_runtime_torch": "13.0",
+  "gpu": "Tesla T4",
+  "gpu_vram_gb": 15.6,
+  "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "cpu_count": 2,
+  "int8_cpu_flags": {
+    "avx2": true,
+    "avx512f": true,
+    "avx512_vnni": false,
+    "avx_vnni": false,
+    "amx_int8": false
+  },
+  "ram_gb": 13.6,
+  "disk_free_gb": 120.8
+}
